@@ -5,8 +5,8 @@ fn main() {
     let ops = lines.pop().unwrap().as_bytes();
     let grid: Vec<_> = lines.iter().map(|l| l.as_bytes()).collect();
 
-    let col_len = ops.len();
-    let row_len = lines.len();
+    let col_count = ops.len();
+    let row_count = lines.len();
 
     let mut total = 0;
 
@@ -14,7 +14,7 @@ fn main() {
     let mut prev_op = None;
     let mut index = 0;
 
-    for c in 0..col_len {
+    for c in 0..col_count {
         if ops[c] == b'+' || ops[c] == b'*' {
             if let Some(op) = prev_op {
                 op_loc_span.push((op, index, c - index - 1));
@@ -23,13 +23,13 @@ fn main() {
             index = c;
         }
     }
-    op_loc_span.push((prev_op.unwrap(), index, col_len - index));
+    op_loc_span.push((prev_op.unwrap(), index, col_count - index));
 
     for (op, loc, span) in op_loc_span {
         let mut nums: Vec<u64> = Vec::new();
         for c in loc..loc + span {
             let mut num = String::new();
-            for r in 0..row_len {
+            for r in 0..row_count {
                 num.push(grid[r][c] as char);
             }
             nums.push(num.trim().parse().unwrap());
